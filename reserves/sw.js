@@ -1,5 +1,5 @@
 // Cache de l'application (pas des données). À chaque publication : changer le numéro ici et dans app.js (VERSION).
-const V = 'reserves-v2.1';
+const V = 'reserves-v2.2';
 const SHELL = ['./', './index.html', './style.css', './config.js', './back.js', './export.js', './app.js', './lib/supabase.js', './lib/jspdf.umd.min.js', './logo.png', './manifest.webmanifest', './icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 // Ne supprime que ses propres anciens caches : l'outil de suivi partage la même adresse.

@@ -1,5 +1,5 @@
 /* Réserves de chantier · GBMP */
-const VERSION = '2.1';
+const VERSION = '2.2';
 const LOTS_DEFAUT = {'01': 'Démolition / Gros œuvre', '02': 'Charpente métallique', '03': 'Couverture / Bardage', '04': 'Étanchéité', '05': 'ITE / Bardage', '06': 'Menuiseries ext. alu', '07': 'Serrurerie', '08': 'Menuiseries int. bois', '09': 'Plâtrerie / Faux plafonds', '10': 'Sols', '11': 'Peinture', '12': 'Électricité', '13A': 'Chauffage / Ventilation', '13B': 'Plomberie', '14': 'Ascenseurs', '15': 'VRD', '16': 'Paysage'};
 let LOTS = LOTS_DEFAUT; // remplacé par les lots du chantier ouvert
 const ROLES = {super: 'Administrateur général', admin: 'Administrateur du chantier', saisie: 'Entreprise : voit et signale ses réserves', cons: 'Consultation : voit tout, ne modifie rien'};
@@ -132,7 +132,7 @@ function bindStage() {
   const ring = p => { const r = $('#ring'); if (r) { r.hidden = !p; if (p) r.style.transform = `translate(${p.x}px,${p.y}px)`; } };
   const stop = () => { clearTimeout(timer); ring(null); };
   const press = p => { stop(); if (!isAdm() || S.add || S.form || S.busy) return; const c = $('#cTxt'); if (S.open && c && (c.value || S.cPh.length)) return; const x = (p.x - V.x) / (V.w * V.s), y = (p.y - V.y) / (V.h * V.s); if (x < 0 || y < 0 || x > 1 || y > 1) return;
-    ring(p); timer = setTimeout(() => { ring(null); hold = {x, y}; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} const el = document.createElement('span'); el.className = 'pin tmp'; el.id = 'hp'; el.textContent = '+'; el.dataset.x = x; el.dataset.y = y; $('#pins').append(el); paint(); }, 550); };
+    ring(p); timer = setTimeout(() => { ring(null); hold = {x, y}; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} const el = document.createElement('span'); el.className = 'pin tmp'; el.id = 'hp'; el.textContent = '+'; el.dataset.x = x; el.dataset.y = y; $('#pins').append(el); paint(); }, 400); };
   const pos = e => { const b = st.getBoundingClientRect(); return {x: e.clientX - b.left, y: e.clientY - b.top}; };
   st.addEventListener('pointerdown', e => { if (e.target.closest('.zoom,.hint') || e.button > 0) return; const p0 = pos(e); P.set(e.pointerId, p0); if (P.size === 1) { moved = 0; multi = false; hold = null; start = p0; down = e.target.closest('.pin[data-r]'); if (!down) press(p0); } else { multi = true; stop(); if (hold) { hold = null; if ($('#hp')) $('#hp').remove(); } } try { st.setPointerCapture(e.pointerId); } catch (x) {} });
   st.addEventListener('pointermove', e => { const a = P.get(e.pointerId); if (!a) return; const b = pos(e); if (hold) return; if (P.size === 1) { moved = Math.max(moved, Math.hypot(b.x - start.x, b.y - start.y)); if (moved > 10) { stop(); st.classList.add('drag'); V.x += b.x - a.x; V.y += b.y - a.y; clamp(); paint(); } P.set(e.pointerId, b); }
