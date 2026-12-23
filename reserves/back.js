@@ -28,7 +28,7 @@ function backSupabase() {
     async load(ch) { const [plans, reserves, ents, comptes, chs] = await Promise.all([all('res_plans', 'id', ch), all('reserves', 'num', ch), all('entreprises', 'id', ch), all('comptes', 'id', ch), sb.from('chantiers').select('*').eq('id', ch).maybeSingle().then(ok)]); return {plans, reserves, ents, comptes, ch: chs}; },
     live(ch, cb) { stop(); chan = sb.channel('reserves-' + ch); for (const t of ['reserves', 'res_plans']) chan.on('postgres_changes', {event: '*', schema: 'public', table: t, filter: 'chantier_id=eq.' + ch}, cb); chan.subscribe(); },
     async updChantier(id, v) { ok(await sb.from('chantiers').update(v).eq('id', id)); },
-    async upload(path, blob) { ok(await st().upload(path, blob, {contentType: blob.type})); },
+    async upload(path, blob) { const {error} = await st().upload(path, blob, {contentType: blob.type}); if (error && !/already exists|duplicate/i.test(error.message)) throw error; }, // noms uniques : « existe déjà » = déjà envoyé lors d'un essai précédent
     async urls(paths) {
       const need = [...new Set(paths)].filter(p => !urls[p] || urls[p].t < Date.now() - 3e6);
       for (let i = 0; i < need.length; i += 100) for (const r of ok(await st().createSignedUrls(need.slice(i, i + 100), 3600)) || [])
