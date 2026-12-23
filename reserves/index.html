@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserves de chantier</title>
+<meta name="claude:search" content="Outil de suivi des réserves pour plusieurs chantiers : menu des chantiers, comptes par entreprise, plans d'étages et de façades, pastilles numérotées et colorées selon l'état (à lever, à contrôler, levée), photos, entreprise et lot, export d'un récapitulatif PDF. Bandeau rouge, plan en grand et liste des réserves. Punch list, snag list, OPR.">
+<meta name="theme-color" content="#E71D33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><img class="logo" src="logo.png" alt="GBMP Bâtiment"><div class="brand"><b id="hT">Réserves de chantier</b><span id="hS"></span></div><div class="who" id="who"></div></header>
+<nav id="nav" role="tablist" hidden></nav>
+<main id="main"><p class="mute">Chargement…</p></main>
+<aside class="sheet" id="sheet" aria-label="Fiche réserve" inert></aside>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="lib/supabase.js"></script>
+<script src="back.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
